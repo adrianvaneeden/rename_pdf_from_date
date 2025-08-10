@@ -1,0 +1,42 @@
+
+# Configuration for PDF Renamer & Organiser
+
+prefer_billing_date_over_period: false
+
+# Output filename format: you can use {date}, {vendor}, {old_name}
+rename_template: "{date} INVOICE {vendor} {old_name}.pdf"
+
+# Date format of {date} in the filename
+date_output_format: "%Y-%m-%d"
+
+# Default vendor (can be overridden with --vendor)
+vendor: "Quillbot"
+
+patterns:
+  # Example: "Billing Period: May 09 to Jun 09, 2025"
+  billing_period_regex: "Billing\\s*Period[:—\\s]*+([A-Za-z]{3,9})\\s+(\\d{1,2})\\s+to\\s+([A-Za-z]{3,9})\\s+(\\d{1,2}),\\s*(\\d{4})"
+  # billing_period_regex: "Billing\s*Period[:—\s]*+([A-Za-z]{3,9})\s+(\d{1,2})\s+to\s+([A-Za-z]{3,9})\s+(\d{1,2}),\s*(\d{4})"
+
+  # Try these in order to find a Billing Date on the page
+  billing_date_regexes:
+    - "Billing\\s*Date[:\\s]+([0-3]?\\d/[0-1]?\\d/\\d{4})"          # 09/06/2025
+    - "Billing\\s*Date[:\\s]+(\\d{4}-[0-1]?\\d-[0-3]?\\d)"          # 2025-06-09
+    - "Billing\\s*Date[:\\s]+([A-Za-z]{3,9}\\s+\\d{1,2},\\s*\\d{4})" # Jun 09, 2025
+    - "Billing\\s*Date[:\\s]+(\\d{1,2}\\s+[A-Za-z]{3,9}\\s+\\d{4})"  # 09 Jun 2025
+
+# Keep a processed-history file to avoid reprocessing identical content
+file_hash_history: true
+history_file: ".processed_history.tsv"
+
+# Only scan the first N pages for speed (0 = scan all pages)
+max_pages_scan: 5
+
+# Place files into YYYY/MM
+create_year_month_folders: true
+
+# What to do if a file with the same name exists in the target folder
+# Options: increment | overwrite | skip
+on_name_conflict: "increment"
+
+# Dry-run from config (overridden by CLI --dry-run)
+dry_run: false
